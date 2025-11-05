@@ -8,8 +8,20 @@
 import SwiftUI
 
 struct HomeView: View {
+    
+    var homeImageURL2 = Constants.HomeImageUrl
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            AsyncImage(url: URL(string: homeImageURL2)) { image in
+                image
+                    .resizable()
+                    .scaledToFit()
+            } placeholder: {
+                ProgressView()
+            }
+            
+        }
     }
 }
 
